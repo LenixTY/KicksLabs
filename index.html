@@ -923,7 +923,7 @@
       document.getElementById('s-wa').value = settings.whatsapp || '';
       document.getElementById('s-ig').value = settings.instagram || '';
       document.getElementById('s-market').value = settings.marketplace || '';
-      document.getElementById('s-pin').value = settings.pin || '2026';
+      document.getElementById('s-pin').value = settings.pin || 'G24sC414:41,1Af';
       renderInventory();
       document.getElementById('seller-modal').classList.add('open');
     }
@@ -934,7 +934,7 @@
         whatsapp: document.getElementById('s-wa').value.trim(),
         instagram: document.getElementById('s-ig').value.trim(),
         marketplace: document.getElementById('s-market').value.trim(),
-        pin: document.getElementById('s-pin').value.trim() || '2026'
+        pin: document.getElementById('s-pin').value.trim() || 'G24sC414:41,1Af'
       };
       saveSettingsStorage(settings);
       renderTrustChannels();
