@@ -14,7 +14,6 @@
       --ink: #0a0a0a;
       --muted: #666666;
       --hairline: #e5e5e5;
-      --hairline-strong: #0a0a0a;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-serif: 'Instrument Serif', Georgia, serif;
       --font-mono: 'JetBrains Mono', monospace;
@@ -31,10 +30,8 @@
     }
 
     a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font-family: inherit; color: inherit; }
-    button { background: none; border: none; cursor: pointer; }
+    button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -64,11 +61,7 @@
       white-space: nowrap;
     }
 
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
+    nav { display: flex; align-items: center; gap: 24px; }
 
     .nav-link {
       font-size: 13px;
@@ -84,7 +77,6 @@
       border-bottom-color: var(--ink);
     }
 
-    /* Hero */
     .hero {
       max-width: 1320px;
       margin: 0 auto;
@@ -114,7 +106,6 @@
       line-height: 1.6;
     }
 
-    /* Filter Bar */
     .filter-bar {
       max-width: 1320px;
       margin: 0 auto;
@@ -127,11 +118,7 @@
       gap: 16px;
     }
 
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .filter-btn {
       font-family: var(--font-mono);
@@ -145,16 +132,8 @@
       transition: all 0.15s ease;
     }
 
-    .filter-btn:hover {
-      border-color: var(--ink);
-      color: var(--ink);
-    }
-
-    .filter-btn.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--bg);
-    }
+    .filter-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .filter-btn.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 
     .count-meta {
       font-family: var(--font-mono);
@@ -164,7 +143,6 @@
       letter-spacing: 0.06em;
     }
 
-    /* Product Grid */
     .container {
       max-width: 1320px;
       margin: 0 auto;
@@ -225,11 +203,7 @@
       color: var(--muted);
     }
 
-    .card-title {
-      font-size: 15px;
-      font-weight: 500;
-      line-height: 1.3;
-    }
+    .card-title { font-size: 15px; font-weight: 500; line-height: 1.3; }
 
     .card-bottom {
       margin-top: auto;
@@ -245,7 +219,6 @@
     .price { font-weight: 500; font-size: 13px; }
     .size { color: var(--muted); font-size: 11px; }
 
-    /* SSS & Güven */
     .trust-section {
       display: grid;
       grid-template-columns: 1.35fr 0.9fr;
@@ -257,24 +230,10 @@
       .trust-section { grid-template-columns: 1fr; }
     }
 
-    .faq-item {
-      border-top: 1px solid var(--hairline);
-      padding: 18px 0;
-    }
-
+    .faq-item { border-top: 1px solid var(--hairline); padding: 18px 0; }
     .faq-item:last-child { border-bottom: 1px solid var(--hairline); }
-
-    .faq-q {
-      font-weight: 500;
-      font-size: 14px;
-      margin-bottom: 6px;
-    }
-
-    .faq-a {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.65;
-    }
+    .faq-q { font-weight: 500; font-size: 14px; margin-bottom: 6px; }
+    .faq-a { font-size: 13px; color: var(--muted); line-height: 1.65; }
 
     .contact-box {
       border: 1px solid var(--hairline);
@@ -289,17 +248,8 @@
       margin-bottom: 8px;
     }
 
-    .contact-box p {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-
-    .channel-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .contact-box p { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+    .channel-list { display: flex; flex-direction: column; gap: 10px; }
 
     .btn {
       display: inline-flex;
@@ -315,36 +265,11 @@
       transition: all 0.15s ease;
     }
 
-    .btn-primary {
-      background: var(--ink);
-      color: var(--bg);
-    }
+    .btn-primary { background: var(--ink); color: var(--bg); }
+    .btn-primary:hover { background: #222222; }
+    .btn-outline { background: var(--bg); color: var(--ink); }
+    .btn-outline:hover { background: var(--surface); }
 
-    .btn-primary:hover {
-      background: #222222;
-    }
-
-    .btn-outline {
-      background: var(--bg);
-      color: var(--ink);
-    }
-
-    .btn-outline:hover {
-      background: var(--surface);
-    }
-
-    .btn-danger {
-      border-color: #a32626;
-      color: #a32626;
-      background: var(--bg);
-    }
-
-    .btn-danger:hover {
-      background: #a32626;
-      color: #ffffff;
-    }
-
-    /* Modals & Drawers */
     .overlay {
       position: fixed;
       inset: 0;
@@ -366,8 +291,6 @@
       background: var(--bg);
       border: 1px solid var(--ink);
     }
-
-    .modal-sm { max-width: 400px; }
 
     .modal-head {
       padding: 16px 20px;
@@ -400,12 +323,7 @@
       overflow: hidden;
     }
 
-    .detail-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .detail-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .detail-title {
       font-family: var(--font-serif);
@@ -422,10 +340,7 @@
       margin-bottom: 16px;
     }
 
-    .spec-list {
-      border-top: 1px solid var(--hairline);
-      margin-bottom: 18px;
-    }
+    .spec-list { border-top: 1px solid var(--hairline); margin-bottom: 18px; }
 
     .spec-row {
       display: flex;
@@ -437,63 +352,6 @@
 
     .spec-key { color: var(--muted); }
     .spec-val { font-family: var(--font-mono); font-size: 11px; }
-
-    /* Seller Panel */
-    .panel-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-    }
-
-    @media (max-width: 740px) {
-      .panel-grid { grid-template-columns: 1fr; }
-    }
-
-    .panel-block h4 {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .field { margin-bottom: 12px; }
-    .field label {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--hairline);
-      background: var(--bg);
-      font-size: 13px;
-    }
-
-    .field input:focus, .field select:focus, .field textarea:focus {
-      outline: none;
-      border-color: var(--ink);
-    }
-
-    .inv-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--hairline);
-      font-size: 12px;
-    }
-
-    .inv-meta { color: var(--muted); font-family: var(--font-mono); font-size: 11px; }
 
     footer {
       border-top: 1px solid var(--hairline);
@@ -525,7 +383,6 @@
     </p>
   </section>
 
-  <!-- VİTRİN GÖRÜNÜMÜ -->
   <div id="view-vitrin">
     <div class="filter-bar">
       <div class="filters" id="category-filters">
@@ -542,7 +399,6 @@
     </main>
   </div>
 
-  <!-- SSS & GÜVEN GÖRÜNÜMÜ -->
   <div id="view-trust" style="display:none;">
     <main class="container">
       <div class="trust-section">
@@ -574,117 +430,13 @@
     </main>
   </div>
 
-  <!-- ÜRÜN DETAY MODALI -->
-  <div class="overlay" id="detail-modal" onclick="closeOnBackdrop(event, 'detail-modal')">
+  <div class="overlay" id="detail-modal" onclick="closeOnBackdrop(event)">
     <div class="modal">
       <div class="modal-head">
         <span id="detail-cat">ÜRÜN DETAYI</span>
-        <button onclick="closeModal('detail-modal')">KAPAT [X]</button>
+        <button onclick="closeDetail()">KAPAT [X]</button>
       </div>
       <div class="modal-body" id="detail-body"></div>
-    </div>
-  </div>
-
-  <!-- GİZLİ PIN GİRİŞ MODALI -->
-  <div class="overlay" id="pin-modal" onclick="closeOnBackdrop(event, 'pin-modal')">
-    <div class="modal modal-sm">
-      <div class="modal-head">
-        <span>ERİŞİM DOĞRULAMA</span>
-        <button onclick="closeModal('pin-modal')">KAPAT [X]</button>
-      </div>
-      <div class="modal-body">
-        <form onsubmit="verifyPin(event)">
-          <div class="field">
-            <label>PIN Kodu</label>
-            <input type="password" id="pin-input" inputmode="numeric" placeholder="PIN girin" required />
-          </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">GİRİŞ YAP</button>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- GİZLİ SATICI PANELİ MODALI -->
-  <div class="overlay" id="seller-modal" onclick="closeOnBackdrop(event, 'seller-modal')">
-    <div class="modal">
-      <div class="modal-head">
-        <span>SATICI PANELİ — YÖNETİM</span>
-        <button onclick="closeModal('seller-modal')">KAPAT [X]</button>
-      </div>
-      <div class="modal-body">
-        <div class="panel-grid">
-          <!-- Yeni Ürün Ekle -->
-          <div class="panel-block">
-            <h4>Yeni Ürün Ekle</h4>
-            <form onsubmit="addProduct(event)">
-              <div class="field">
-                <label>Ürün Adı</label>
-                <input type="text" id="p-name" placeholder="Örn: Vintage Adidas Track Jacket" required />
-              </div>
-              <div class="field">
-                <label>Kategori</label>
-                <select id="p-cat">
-                  <option value="Sneaker">Sneaker</option>
-                  <option value="Giyim">Giyim</option>
-                  <option value="Vintage">Vintage</option>
-                </select>
-              </div>
-              <div class="field">
-                <label>Fiyat (TL)</label>
-                <input type="number" id="p-price" min="0" placeholder="Örn: 950" required />
-              </div>
-              <div class="field">
-                <label>Beden / Numara</label>
-                <input type="text" id="p-size" placeholder="Örn: L / 42.5" required />
-              </div>
-              <div class="field">
-                <label>Kondisyon</label>
-                <input type="text" id="p-cond" placeholder="Örn: 9/10 Temiz" required />
-              </div>
-              <div class="field">
-                <label>Görsel URL (Opsiyonel)</label>
-                <input type="url" id="p-img" placeholder="https://..." />
-              </div>
-              <div class="field">
-                <label>İlan / Ürün Linki (Opsiyonel)</label>
-                <input type="url" id="p-link" placeholder="https://..." />
-              </div>
-              <div class="field">
-                <label>Not</label>
-                <textarea id="p-note" rows="2" placeholder="Kısa açıklama veya ölçü notu"></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary" style="width:100%;">VİTRİNDE YAYINLA</button>
-            </form>
-          </div>
-
-          <!-- İletişim Ayarları & Mevcut Stok -->
-          <div class="panel-block">
-            <h4>İletişim &amp; PIN Ayarları</h4>
-            <form onsubmit="saveSettings(event)">
-              <div class="field">
-                <label>WhatsApp Numarası (Ülke koduyla, örn: 905551234567)</label>
-                <input type="text" id="s-wa" placeholder="905..." />
-              </div>
-              <div class="field">
-                <label>Instagram Kullanıcı Adı (@ olmadan)</label>
-                <input type="text" id="s-ig" placeholder="kickslabs.tr" />
-              </div>
-              <div class="field">
-                <label>İlan Sayfası URL (Dolap / Sahibinden vb.)</label>
-                <input type="url" id="s-market" placeholder="https://..." />
-              </div>
-              <div class="field">
-                <label>Panel PIN Kodu</label>
-                <input type="text" id="s-pin" placeholder="2026" required />
-              </div>
-              <button type="submit" class="btn btn-outline" style="width:100%; margin-bottom:22px;">AYARLARI KAYDET</button>
-            </form>
-
-            <h4>Mevcut Stok (<span id="inv-count">0</span>)</h4>
-            <div id="inventory-list"></div>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -693,12 +445,15 @@
   </footer>
 
   <script>
-    const STORAGE_KEYS = {
-      products: 'kickslabs_products_v1',
-      settings: 'kickslabs_settings_v1'
+    // İletişim linklerini buradan güncelle (örnek: whatsapp: '905551234567', instagram: 'kullaniciadi', marketplace: 'https://...')
+    const CONTACT_LINKS = {
+      whatsapp: '',
+      instagram: '',
+      marketplace: ''
     };
 
-    const DEFAULT_PRODUCTS = [
+    // Vitrin ürünlerini buradan ekle veya çıkar
+    const PRODUCTS = [
       {
         id: 'kl-1',
         name: 'Y2K Track Jacket — Archive Edition',
@@ -734,43 +489,7 @@
       }
     ];
 
-    const DEFAULT_SETTINGS = {
-      whatsapp: '',
-      instagram: '',
-      marketplace: '',
-      pin: 'SG24HSZXG24A+!ad'
-    };
-
-    function loadProducts() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.products);
-        return raw ? JSON.parse(raw) : DEFAULT_PRODUCTS;
-      } catch {
-        return DEFAULT_PRODUCTS;
-      }
-    }
-
-    function saveProducts(list) {
-      localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(list));
-    }
-
-    function loadSettings() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.settings);
-        return raw ? { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } : { ...DEFAULT_SETTINGS };
-      } catch {
-        return { ...DEFAULT_SETTINGS };
-      }
-    }
-
-    function saveSettingsStorage(cfg) {
-      localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(cfg));
-    }
-
-    let products = loadProducts();
-    let settings = loadSettings();
     let activeCategory = 'Tümü';
-    let isUnlocked = false;
 
     function formatTL(val) {
       return Number(val || 0).toLocaleString('tr-TR') + ' TL';
@@ -795,8 +514,8 @@
 
     function renderGrid() {
       const filtered = activeCategory === 'Tümü'
-        ? products
-        : products.filter(p => p.category === activeCategory);
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === activeCategory);
 
       document.getElementById('item-count').textContent = `${filtered.length} PARÇA`;
       const grid = document.getElementById('product-grid');
@@ -834,22 +553,22 @@
           : 'Merhaba, KicksLabs stokları hakkında bilgi almak istiyorum.'
       );
 
-      if (settings.whatsapp) {
-        const cleanNum = settings.whatsapp.replace(/\D/g, '');
+      if (CONTACT_LINKS.whatsapp) {
+        const cleanNum = CONTACT_LINKS.whatsapp.replace(/\D/g, '');
         if (cleanNum) {
           buttons.push(`<a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/${cleanNum}?text=${text}">WhatsApp ile Sor</a>`);
         }
       }
 
-      if (settings.instagram) {
-        const cleanIg = settings.instagram.replace(/^@/, '').trim();
+      if (CONTACT_LINKS.instagram) {
+        const cleanIg = CONTACT_LINKS.instagram.replace(/^@/, '').trim();
         if (cleanIg) {
           buttons.push(`<a class="btn btn-outline" target="_blank" rel="noopener" href="https://instagram.com/${encodeURIComponent(cleanIg)}">Instagram DM</a>`);
         }
       }
 
-      if (settings.marketplace) {
-        buttons.push(`<a class="btn btn-outline" target="_blank" rel="noopener" href="${escapeAttr(settings.marketplace)}">İlan Sayfasına Git</a>`);
+      if (CONTACT_LINKS.marketplace) {
+        buttons.push(`<a class="btn btn-outline" target="_blank" rel="noopener" href="${escapeAttr(CONTACT_LINKS.marketplace)}">İlan Sayfasına Git</a>`);
       }
 
       if (!buttons.length) {
@@ -864,7 +583,7 @@
     }
 
     function openDetail(id) {
-      const p = products.find(item => item.id === id);
+      const p = PRODUCTS.find(item => item.id === id);
       if (!p) return;
 
       document.getElementById('detail-cat').textContent = `${p.category} // ${p.id.toUpperCase()}`;
@@ -897,101 +616,12 @@
       document.getElementById('detail-modal').classList.add('open');
     }
 
-    function openSellerAccess() {
-      if (isUnlocked) {
-        openSellerPanel();
-        return;
-      }
-      document.getElementById('pin-input').value = '';
-      document.getElementById('pin-modal').classList.add('open');
-      setTimeout(() => document.getElementById('pin-input').focus(), 50);
+    function closeDetail() {
+      document.getElementById('detail-modal').classList.remove('open');
     }
 
-    function verifyPin(e) {
-      e.preventDefault();
-      const val = document.getElementById('pin-input').value.trim();
-      if (val === (settings.pin || '2026')) {
-        isUnlocked = true;
-        closeModal('pin-modal');
-        openSellerPanel();
-      } else {
-        alert('PIN hatalı.');
-      }
-    }
-
-    function openSellerPanel() {
-      document.getElementById('s-wa').value = settings.whatsapp || '';
-      document.getElementById('s-ig').value = settings.instagram || '';
-      document.getElementById('s-market').value = settings.marketplace || '';
-      document.getElementById('s-pin').value = settings.pin || '2026';
-      renderInventory();
-      document.getElementById('seller-modal').classList.add('open');
-    }
-
-    function saveSettings(e) {
-      e.preventDefault();
-      settings = {
-        whatsapp: document.getElementById('s-wa').value.trim(),
-        instagram: document.getElementById('s-ig').value.trim(),
-        marketplace: document.getElementById('s-market').value.trim(),
-        pin: document.getElementById('s-pin').value.trim() || '2026'
-      };
-      saveSettingsStorage(settings);
-      renderTrustChannels();
-      alert('Ayarlar kaydedildi.');
-    }
-
-    function addProduct(e) {
-      e.preventDefault();
-      const newItem = {
-        id: 'kl-' + Date.now(),
-        name: document.getElementById('p-name').value.trim(),
-        category: document.getElementById('p-cat').value,
-        price: Number(document.getElementById('p-price').value),
-        size: document.getElementById('p-size').value.trim(),
-        condition: document.getElementById('p-cond').value.trim(),
-        image: document.getElementById('p-img').value.trim(),
-        link: document.getElementById('p-link').value.trim(),
-        note: document.getElementById('p-note').value.trim()
-      };
-      products.unshift(newItem);
-      saveProducts(products);
-      renderGrid();
-      renderInventory();
-      e.target.reset();
-    }
-
-    function deleteProduct(id) {
-      products = products.filter(p => p.id !== id);
-      saveProducts(products);
-      renderGrid();
-      renderInventory();
-    }
-
-    function renderInventory() {
-      document.getElementById('inv-count').textContent = products.length;
-      const list = document.getElementById('inventory-list');
-      if (!products.length) {
-        list.innerHTML = `<div class="inv-meta" style="padding:10px 0;">Stokta ürün yok.</div>`;
-        return;
-      }
-      list.innerHTML = products.map(p => `
-        <div class="inv-item">
-          <div>
-            <div style="font-weight:500;">${escapeHtml(p.name)}</div>
-            <div class="inv-meta">${escapeHtml(p.category)} · ${escapeHtml(p.size)} · ${formatTL(p.price)}</div>
-          </div>
-          <button class="btn btn-danger" style="padding:6px 10px;" onclick="deleteProduct('${p.id}')">Sil</button>
-        </div>
-      `).join('');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    function closeOnBackdrop(e, id) {
-      if (e.target.id === id) closeModal(id);
+    function closeOnBackdrop(e) {
+      if (e.target.id === 'detail-modal') closeDetail();
     }
 
     function escapeHtml(str) {
@@ -1005,21 +635,10 @@
     }
 
     window.addEventListener('keydown', e => {
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 's') {
-        e.preventDefault();
-        openSellerAccess();
-      }
-      if (e.key === 'Escape') {
-        ['detail-modal', 'pin-modal', 'seller-modal'].forEach(closeModal);
-      }
+      if (e.key === 'Escape') closeDetail();
     });
 
     renderGrid();
-
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('panel') === '1') {
-      openSellerAccess();
-    }
   </script>
 </body>
 </html>
