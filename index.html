@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KicksLabs — Ayakkabı &amp; Sokak Giyimi Vitrini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #f7f7f7;
+      --surface-hover: #f0f0f0;
+      --ink: #0d0d0d;
+      --ink-muted: #595959;
+      --ink-faint: #8a8a8a;
+      --line: #0d0d0d;
+      --line-soft: #dedede;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Üst Bilgi Şeridi */
+    .topbar {
+      border-bottom: 1px solid var(--line-soft);
+      background: var(--surface);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .topbar-inner {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      display: inline-block;
+    }
+
+    /* Ana Menü */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 0.95;
+      padding: 4px 0;
+    }
+
+    .brand-logo-main {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .brand-logo-sub {
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .nav-tab {
+      padding: 9px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-right: 1px solid var(--line);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-tab:last-child {
+      border-right: none;
+    }
+
+    .nav-tab.is-active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .nav-tab:not(.is-active):hover {
+      background: var(--surface-soft);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 16px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      border: 1px solid var(--line);
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #242424;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-soft);
+    }
+
+    .btn-sm {
+      height: 32px;
+      padding: 0 12px;
+      font-size: 11px;
+    }
+
+    /* Başlık Alanı */
+    .page-head {
+      padding: 36px 0 28px;
+      border-bottom: 1px solid var(--line-soft);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .page-title {
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+    }
+
+    .page-desc {
+      color: var(--ink-muted);
+      font-size: 14px;
+      margin-top: 12px;
+      max-width: 540px;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line-soft);
+      background: var(--surface);
+    }
+
+    .meta-cell {
+      padding: 14px 16px;
+      border-right: 1px solid var(--line-soft);
+    }
+
+    .meta-cell:last-child {
+      border-right: none;
+    }
+
+    .meta-label {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .meta-val {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    /* Filtre Çubuğu */
+    .filter-bar {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      height: 34px;
+      padding: 0 14px;
+      border: 1px solid var(--line-soft);
+      font-size: 12px;
+      font-weight: 500;
+      background: #ffffff;
+      color: var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--ink);
+    }
+
+    .pill.is-active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .input,
+    .select,
+    .textarea {
+      width: 100%;
+      border: 1px solid var(--line-soft);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 13px;
+      padding: 9px 12px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .input:focus,
+    .select:focus,
+    .textarea:focus {
+      border-color: var(--ink);
+    }
+
+    .search-input {
+      width: 240px;
+      height: 36px;
+      padding: 0 12px;
+    }
+
+    .sort-select {
+      width: 175px;
+      height: 36px;
+      padding: 0 10px;
+    }
+
+    /* Vitrin Grid */
+    .catalog-section {
+      padding: 32px 0 64px;
+    }
+
+    .catalog-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line-soft);
+      border-left: 1px solid var(--line-soft);
+    }
+
+    .card {
+      background: #ffffff;
+      border-right: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
+      display: flex;
+      flex-direction: column;
+      transition: background 0.15s ease;
+    }
+
+    .card:hover {
+      background: var(--surface-soft);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #f4f4f4;
+      border-bottom: 1px solid var(--line-soft);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .card-media img {
+      transform: scale(1.03);
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      padding: 3px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-cat {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    .card-price {
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1.15;
+      cursor: pointer;
+    }
+
+    .card-specs {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .card-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .empty-state {
+      border: 1px solid var(--line-soft);
+      padding: 48px 24px;
+      text-align: center;
+      background: var(--surface-soft);
+    }
+
+    /* SSS & Güven Sayfası */
+    .faq-section {
+      padding: 36px 0 72px;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      margin-bottom: 44px;
+      background: #ffffff;
+    }
+
+    .trust-card {
+      padding: 24px;
+      border-right: 1px solid var(--line-soft);
+    }
+
+    .trust-card:last-child {
+      border-right: none;
+    }
+
+    .trust-num {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .trust-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .trust-text {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      padding: 18px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .faq-trigger:hover {
+      color: var(--ink-muted);
+    }
+
+    .faq-sign {
+      font-size: 18px;
+      font-weight: 400;
+      flex-shrink: 0;
+    }
+
+    .faq-panel {
+      display: none;
+      padding: 0 4px 18px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .faq-item.is-open .faq-panel {
+      display: block;
+    }
+
+    .trust-box {
+      border: 1px solid var(--line);
+      padding: 24px;
+      background: var(--surface-soft);
+    }
+
+    .trust-box h3 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .trust-box p {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .channel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Modal / Çekmece */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 13, 13, 0.55);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .backdrop.is-open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid var(--line);
+    }
+
+    .modal-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      z-index: 2;
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 600;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line-soft);
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-btn:hover {
+      border-color: var(--ink);
+      background: var(--surface-soft);
+    }
+
+    .modal-body {
+      padding: 22px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .detail-img {
+      aspect-ratio: 4 / 3;
+      border: 1px solid var(--line-soft);
+      overflow: hidden;
+      background: #f4f4f4;
+    }
+
+    .detail-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .detail-price {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 8px 0 14px;
+    }
+
+    .detail-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Admin Alanı */
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel-box {
+      border: 1px solid var(--line-soft);
+      padding: 18px;
+      background: #ffffff;
+    }
+
+    .panel-box + .panel-box {
+      margin-top: 16px;
+    }
+
+    .panel-heading {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .form-row {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--ink-muted);
+    }
+
+    .form-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .preset-thumb {
+      border: 1px solid var(--line-soft);
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .preset-thumb.is-selected {
+      border: 2px solid var(--ink);
+    }
+
+    .preset-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .inv-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 12px;
+    }
+
+    .inv-item:last-child {
+      border-bottom: none;
+    }
+
+    .inv-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .inv-left img {
+      width: 42px;
+      height: 42px;
+      object-fit: cover;
+      border: 1px solid var(--line-soft);
+      flex-shrink: 0;
+    }
+
+    .inv-name {
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .inv-sub {
+      color: var(--ink-muted);
+      font-size: 11px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 80;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 11px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--ink);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .page-head,
+      .trust-grid,
+      .faq-layout,
+      .detail-grid,
+      .admin-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-card {
+        border-right: none;
+        border-bottom: 1px solid var(--line-soft);
+      }
+
+      .trust-card:last-child {
+        border-bottom: none;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .meta-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .meta-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--line-soft);
+      }
+
+      .meta-cell:last-child {
+        border-bottom: none;
+      }
+
+      .search-input,
+      .sort-select {
+        width: 100%;
+      }
+
+      .form-two {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-status">
+        <span class="status-dot"></span>
+        <span>KicksLabs — Seçili Ayakkabı &amp; Vintage Sokak Giyimi Vitrini</span>
+      </div>
+      <div id="topbarContactText">İletişim: WhatsApp / Instagram / Dolap / Sahibinden</div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="#top" class="brand-logo" id="brandLogoLink" aria-label="KicksLabs Ana Sayfa">
+          <span class="brand-logo-main">KICKSLABS</span>
+          <span class="brand-logo-sub">ARCHIVE &amp; FOOTWEAR</span>
+        </a>
+
+        <nav class="nav-tabs" aria-label="Sayfa Geçişi">
+          <button type="button" class="nav-tab is-active" data-view="vitrin">Vitrin</button>
+          <button type="button" class="nav-tab" data-view="faq">SSS &amp; Güven</button>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline" id="openFaqShortcut">SSS &amp; Güven</button>
+        <button type="button" class="btn btn-primary" id="openAdminBtn">Satıcı Paneli</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- VİTRİN GÖRÜNÜMÜ -->
+    <div id="view-vitrin">
+      <section class="container page-head">
+        <div>
+          <p class="eyebrow">Seçili Parçalar • Monokrom Vitrin</p>
+          <h1 class="page-title">Sade seçki, net detay, güvenli iletişim.</h1>
+          <p class="page-desc">
+            KicksLabs'ta ayakkabı ve vintage sokak giyimi parçalarını inceleyebilir, ölçü ve durum detaylarına
+            bakabilir ve doğrudan seçtiğin platform üzerinden satıcıyla iletişime geçebilirsin.
+          </p>
+        </div>
+
+        <div class="meta-strip">
+          <div class="meta-cell">
+            <span class="meta-label">Vitrin Ürünü</span>
+            <span class="meta-val" id="statCount">0</span>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">Kategori</span>
+            <span class="meta-val">Sneaker &amp; Giyim</span>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">Süreç</span>
+            <span class="meta-val">Şeffaf İnceleme</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="container filter-bar">
+        <div class="filter-pills" id="categoryPills">
+          <button type="button" class="pill is-active" data-filter="all">Tümü</button>
+          <button type="button" class="pill" data-filter="sneaker">Sneaker</button>
+          <button type="button" class="pill" data-filter="giyim">Giyim</button>
+          <button type="button" class="pill" data-filter="vintage">Vintage</button>
+        </div>
+
+        <div class="search-box">
+          <input
+            type="text"
+            id="searchInput"
+            class="input search-input"
+            placeholder="Model, beden veya etiket ara..."
+          />
+          <select id="sortSelect" class="select sort-select" aria-label="Sıralama">
+            <option value="featured">Öne Çıkanlar</option>
+            <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
+            <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="container catalog-section">
+        <div class="catalog-meta">
+          <span id="resultCounter">Ürünler listeleniyor</span>
+          <span>Detay için karta tıkla</span>
+        </div>
+
+        <div class="grid" id="productGrid"></div>
+        <div class="empty-state" id="emptyState" style="display: none;">
+          <p style="font-weight: 600; margin-bottom: 8px;">Aramana uygun parça bulunamadı.</p>
+          <p style="color: var(--ink-muted); font-size: 13px; margin-bottom: 16px;">
+            Filtreleri sıfırlayarak tüm vitrin ürünlerini görebilirsin.
+          </p>
+          <button type="button" class="btn btn-outline" id="resetFiltersBtn">Filtreleri Sıfırla</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- SSS & GÜVEN SAYFASI -->
+    <section id="view-faq" class="container faq-section" style="display: none;">
+      <div class="page-head" style="padding-top: 0; padding-bottom: 28px; margin-bottom: 32px;">
+        <div>
+          <p class="eyebrow">Alıcı Bilgilendirme &amp; Şeffaflık</p>
+          <h1 class="page-title">Sıkça Sorulan Sorular ve Güven.</h1>
+          <p class="page-desc">
+            İkinci el, vintage ve sneaker alımlarında en çok merak edilen noktaları tek yerde topladık. Her
+            parçanın durumu ve ölçüsü açıkça paylaşılır.
+          </p>
+        </div>
+        <div class="meta-strip" style="grid-template-columns: repeat(2, 1fr);">
+          <div class="meta-cell">
+            <span class="meta-label">İnceleme</span>
+            <span class="meta-val">Detaylı Fotoğraf</span>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">İletişim</span>
+            <span class="meta-val">Doğrudan &amp; Net</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-card">
+          <div class="trust-num">01</div>
+          <div class="trust-title">Açık Durum &amp; Kusur Bilgisi</div>
+          <p class="trust-text">
+            Her parçanın dikiş, kumaş, taban veya fermuar durumu gizlenmeden belirtilir. Varsa ufak iz veya
+            kullanım belirtisi önceden açıkça ifade edilir.
+          </p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-num">02</div>
+          <div class="trust-title">Beden &amp; Kalıp Netliği</div>
+          <p class="trust-text">
+            Etiket bedeninin yanında kalıbın dar, standart ya da bol (baggy/relaxed) duruşu belirtilir; talep
+            halinde ek ölçü veya detay fotoğrafı paylaşılır.
+          </p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-num">03</div>
+          <div class="trust-title">Güvenli İlan &amp; Paketleme</div>
+          <p class="trust-text">
+            Sipariş ve ilan süreçleri tercihine göre Dolap, Sahibinden veya doğrudan mesaj kanalları üzerinden
+            şeffaf şekilde ilerler; kargo öncesi paketleme özenle yapılır.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-layout">
+        <div>
+          <p class="eyebrow" style="margin-bottom: 6px;">Merak Edilenler</p>
+          <h2 style="font-family: var(--font-serif); font-size: 32px; font-weight: 600; margin-bottom: 16px;">
+            Sıkça Sorulan Sorular
+          </h2>
+
+          <div class="faq-list" id="faqList">
+            <div class="faq-item is-open">
+              <button type="button" class="faq-trigger" aria-expanded="true">
+                <span>Vitrindeki ürünleri doğrudan bu siteden mi satın alıyorum?</span>
+                <span class="faq-sign">−</span>
+              </button>
+              <div class="faq-panel">
+                Hayır. KicksLabs bir vitrin sitesidir; ürünleri rahatça incelemeni sağlar. İlgilendiğin parçayı
+                seçtikten sonra WhatsApp, Instagram, Dolap veya Sahibinden üzerinden satıcıyla doğrudan iletişime
+                geçip süreci tamamlayabilirsin.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Ürünlerin kondisyonu ve orijinalliği nasıl aktarılıyor?</span>
+                <span class="faq-sign">+</span>
+              </button>
+              <div class="faq-panel">
+                Her ürün kartında ve detay ekranında kondisyon bilgisi yer alır. Vintage veya ikinci el parçalarda
+                varsa ufak kusurlar saklanmaz; karar vermeden önce ek fotoğraf veya kısa video isteyebilirsin.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Beden veya ayakkabı numarası konusunda kararsızsam ne yapmalıyım?</span>
+                <span class="faq-sign">+</span>
+              </button>
+              <div class="faq-panel">
+                Satıcıya ürün adını ve boy/kilo ya da ayak numaranı yazarak kalıp hakkında bilgi alabilirsin.
+                Üst giyim ürünlerinde en ve boy ölçüsü talep edebilirsin.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Kargo veya elden teslim nasıl ilerliyor?</span>
+                <span class="faq-sign">+</span>
+              </button>
+              <div class="faq-panel">
+                Satıcı ayarlarına ve ilan platformuna göre kargo veya uygun bölgede buluşma/teslim seçenekleri
+                netleştirilir. Kargoya verilen ürünlerde paketleme güvenli şekilde hazırlanır.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Vitrindeki ürünler stokta mı, hemen tükenir mi?</span>
+                <span class="faq-sign">+</span>
+              </button>
+              <div class="faq-panel">
+                Özellikle vintage ve tek parça ürünlerde stok sınırlıdır. Başka bir platformda satılan veya
+                ayrılan ürünler vitrinden kaldırılır; güncel durum için mesajla teyit alman en sağlıklısıdır.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="trust-box">
+          <p class="eyebrow" style="margin-bottom: 6px;">Doğrudan İletişim</p>
+          <h3>Sorun mu var?</h3>
+          <p>
+            Beden ölçüsü, ürün detayı veya ilan bağlantısı için aşağıdan tercih ettiğin kanalı seçerek satıcıyla
+            iletişime geçebilirsin.
+          </p>
+          <div class="channel-list" id="faqChannelLinks"></div>
+          <div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line-soft);">
+            <button type="button" class="btn btn-outline" style="width: 100%;" id="backToVitrinBtn">
+              Vitrini İncelemeye Dön
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>KICKSLABS</strong> — Sade siyah-beyaz vitrin altyapısı</div>
+      <div id="footerNote">Ürünler tarayıcı belleğinde (localStorage) yönetilir.</div>
+    </div>
+  </footer>
+
+  <!-- ÜRÜN DETAY MODALI -->
+  <div class="backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 class="modal-title" id="detailTitle">Ürün Detayı</h2>
+        <button type="button" class="close-btn" id="closeDetailModal" aria-label="Kapat">×</button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- SATICI PANELİ MODALI -->
+  <div class="backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal" style="max-width: 920px;">
+      <div class="modal-head">
+        <h2 class="modal-title" id="adminTitle">Satıcı Paneli</h2>
+        <button type="button" class="close-btn" id="closeAdminModal" aria-label="Kapat">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="admin-grid">
+          <div>
+            <form id="addProductForm" class="panel-box">
+              <div class="panel-heading">Yeni Ürün Ekle</div>
+
+              <div class="form-row">
+                <label class="form-label" for="pTitle">Ürün Adı</label>
+                <input
+                  type="text"
+                  id="pTitle"
+                  class="input"
+                  placeholder="Örn: Nike Dunk Low Retro Black White"
+                  required
+                />
+              </div>
+
+              <div class="form-two form-row">
+                <div>
+                  <label class="form-label" for="pCategory">Kategori</label>
+                  <select id="pCategory" class="select">
+                    <option value="sneaker">Sneaker</option>
+                    <option value="giyim">Giyim</option>
+                    <option value="vintage">Vintage</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label" for="pPrice">Fiyat (TL)</label>
+                  <input type="number" id="pPrice" class="input" min="0" placeholder="2450" required />
+                </div>
+              </div>
+
+              <div class="form-two form-row">
+                <div>
+                  <label class="form-label" for="pSize">Beden / Numara</label>
+                  <input type="text" id="pSize" class="input" placeholder="42.5 veya L (Oversize)" required />
+                </div>
+                <div>
+                  <label class="form-label" for="pCondition">Kondisyon</label>
+                  <input type="text" id="pCondition" class="input" placeholder="9/10 • Temiz" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label class="form-label" for="pImageUrl">Görsel Bağlantısı veya Cihazdan Seç</label>
+                <input type="text" id="pImageUrl" class="input" placeholder="https://... veya hazır görsel seç" />
+                <div style="margin-top: 8px;">
+                  <input type="file" id="pImageFile" accept="image/*" class="input" style="padding: 6px;" />
+                </div>
+                <div class="preset-row" id="presetThumbs"></div>
+              </div>
+
+              <div class="form-row">
+                <label class="form-label" for="pDesc">Açıklama</label>
+                <textarea
+                  id="pDesc"
+                  rows="3"
+                  class="textarea"
+                  placeholder="Kalıp, kumaş/taban durumu ve öne çıkan detaylar..."
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Vitrinde Yayınla</button>
+            </form>
+
+            <form id="settingsForm" class="panel-box">
+              <div class="panel-heading">İletişim &amp; İlan Bağlantıları</div>
+
+              <div class="form-row">
+                <label class="form-label" for="sWhatsapp">WhatsApp Numarası (Ülke koduyla, boşluksuz)</label>
+                <input type="text" id="sWhatsapp" class="input" placeholder="905xxxxxxxxx" />
+              </div>
+
+              <div class="form-two form-row">
+                <div>
+                  <label class="form-label" for="sInstagram">Instagram Kullanıcı Adı (@ olmadan)</label>
+                  <input type="text" id="sInstagram" class="input" placeholder="kickslabs.tr" />
+                </div>
+                <div>
+                  <label class="form-label" for="sDolap">Dolap / Sahibinden Profil Linki</label>
+                  <input type="text" id="sDolap" class="input" placeholder="https://dolap.com/profil/..." />
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-outline" style="width: 100%;">Ayarları Kaydet</button>
+            </form>
+          </div>
+
+          <div class="panel-box">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;">
+              <div class="panel-heading" style="margin: 0; padding: 0; border: none;">Mevcut Ürünler</div>
+              <button type="button" class="btn btn-outline btn-sm" id="restoreDemoBtn">Varsayılana Dön</button>
+            </div>
+            <div id="inventoryList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_PRODUCTS = "kickslabs_products_v2";
+    const STORAGE_SETTINGS = "kickslabs_settings_v2";
+
+    const PRESET_IMAGES = [
+      {
+        label: "Monokrom Sneaker",
+        url: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        label: "Sokak Ayakkabısı",
+        url: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        label: "Vintage Ceket",
+        url: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        label: "Oversize Giyim",
+        url: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80"
+      }
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "kl-1",
+        title: "Retro Runner 86 Monochrome",
+        category: "sneaker",
+        price: 2650,
+        size: "42.5 EU",
+        condition: "9.5/10 • Temiz",
+        image: PRESET_IMAGES[0].url,
+        description:
+          "Siyah-beyaz panel yapısına sahip günlük kullanım için uygun sneaker. Taban aşınması çok azdır, yanında bağcıklarıyla birlikte sunulur."
+      },
+      {
+        id: "kl-2",
+        title: "90s Heavyweight Zip Track Jacket",
+        category: "vintage",
+        price: 1850,
+        size: "L (Boxy / Relaxed)",
+        condition: "9/10 • Vintage",
+        image: PRESET_IMAGES[2].url,
+        description:
+          "Tok dokulu kumaşa ve rahat kesime sahip vintage üst parça. Fermuarı sorunsuz çalışır; manşet ve etek ucu lastikleri diri durumdadır."
+      },
+      {
+        id: "kl-3",
+        title: "Minimalist Court Low White/Black",
+        category: "sneaker",
+        price: 2200,
+        size: "41 EU",
+        condition: "9/10 • Bakımlı",
+        image: PRESET_IMAGES[1].url,
+        description:
+          "Sade çizgili günlük ayakkabı. İç astarı temizdir, günlük kombinlerle rahat uyum sağlar."
+      },
+      {
+        id: "kl-4",
+        title: "Archive Pigment Tee — Charcoal",
+        category: "giyim",
+        price: 950,
+        size: "XL (Oversize)",
+        condition: "Yeni / Temiz",
+        image: PRESET_IMAGES[3].url,
+        description:
+          "Düşük omuz ve bol kesim sokak giyimi tişörtü. Kalın pamuklu yapısı sayesinde formunu korur."
+      }
+    ];
+
+    const DEFAULT_SETTINGS = {
+      whatsapp: "905000000000",
+      instagram: "kickslabs",
+      dolap: "https://dolap.com"
+    };
+
+    let state = {
+      view: "vitrin",
+      filter: "all",
+      search: "",
+      sort: "featured",
+      selectedPreset: PRESET_IMAGES[0].url,
+      uploadedDataUrl: "",
+      products: [],
+      settings: { ...DEFAULT_SETTINGS }
+    };
+
+    function loadState() {
+      try {
+        const rawProducts = localStorage.getItem(STORAGE_PRODUCTS);
+        state.products = rawProducts ? JSON.parse(rawProducts) : [...DEFAULT_PRODUCTS];
+      } catch {
+        state.products = [...DEFAULT_PRODUCTS];
+      }
+
+      try {
+        const rawSettings = localStorage.getItem(STORAGE_SETTINGS);
+        state.settings = rawSettings
+          ? { ...DEFAULT_SETTINGS, ...JSON.parse(rawSettings) }
+          : { ...DEFAULT_SETTINGS };
+      } catch {
+        state.settings = { ...DEFAULT_SETTINGS };
+      }
+    }
+
+    function saveProducts() {
+      localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(state.products));
+    }
+
+    function saveSettings() {
+      localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(state.settings));
+    }
+
+    function formatTL(amount) {
+      const num = Number(amount) || 0;
+      return new Intl.NumberFormat("tr-TR").format(num) + " TL";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("is-visible");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toast.classList.remove("is-visible");
+      }, 2400);
+    }
+
+    function buildContactLinks(productTitle = "") {
+      const cleanWa = String(state.settings.whatsapp || "").replace(/\D/g, "");
+      const igHandle = String(state.settings.instagram || "").replace(/^@/, "").trim();
+      const dolapUrl = String(state.settings.dolap || "").trim();
+
+      const msg = productTitle
+        ? `Merhaba, KicksLabs vitrinindeki "${productTitle}" ürünü hakkında bilgi almak istiyorum.`
+        : "Merhaba, KicksLabs vitrinindeki ürünler hakkında bilgi almak istiyorum.";
+
+      return {
+        waUrl: cleanWa ? `https://wa.me/${cleanWa}?text=${encodeURIComponent(msg)}` : "",
+        igUrl: igHandle ? `https://instagram.com/${igHandle}` : "",
+        dolapUrl: dolapUrl || ""
+      };
+    }
+
+    function setView(viewName) {
+      state.view = viewName;
+      document.getElementById("view-vitrin").style.display = viewName === "vitrin" ? "block" : "none";
+      document.getElementById("view-faq").style.display = viewName === "faq" ? "block" : "none";
+
+      document.querySelectorAll(".nav-tab").forEach((tab) => {
+        tab.classList.toggle("is-active", tab.dataset.view === viewName);
+      });
+
+      if (viewName === "faq") {
+        renderFaqChannels();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getFilteredProducts() {
+      const q = state.search.trim().toLowerCase();
+      let list = state.products.filter((item) => {
+        const matchCat = state.filter === "all" || item.category === state.filter;
+        const matchText =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.size.toLowerCase().includes(q) ||
+          item.condition.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      if (state.sort === "price-asc") {
+        list = [...list].sort((a, b) => Number(a.price) - Number(b.price));
+      } else if (state.sort === "price-desc") {
+        list = [...list].sort((a, b) => Number(b.price) - Number(a.price));
+      }
+      return list;
+    }
+
+    function renderVitrin() {
+      const list = getFilteredProducts();
+      const grid = document.getElementById("productGrid");
+      const empty = document.getElementById("emptyState");
+      const counter = document.getElementById("resultCounter");
+      const statCount = document.getElementById("statCount");
+
+      statCount.textContent = String(state.products.length);
+      counter.textContent = `${list.length} parça gösteriliyor`;
+
+      if (!list.length) {
+        grid.innerHTML = "";
+        empty.style.display = "block";
+        return;
+      }
+
+      empty.style.display = "none";
+      grid.innerHTML = list
+        .map(
+          (item) => `
+          <article class="card">
+            <div class="card-media" data-detail="${escapeHtml(item.id)}">
+              <img src="${escapeHtml(item.image || PRESET_IMAGES[0].url)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+              <span class="card-tag">${escapeHtml(item.condition || "Vitrin")}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <span class="card-cat">${escapeHtml(item.category)}</span>
+                <span class="card-price">${formatTL(item.price)}</span>
+              </div>
+              <h3 class="card-title" data-detail="${escapeHtml(item.id)}">${escapeHtml(item.title)}</h3>
+              <p class="card-specs">Beden / Numara: <strong>${escapeHtml(item.size)}</strong></p>
+              <div class="card-foot">
+                <button type="button" class="btn btn-outline btn-sm" data-detail="${escapeHtml(item.id)}">
+                  İncele
+                </button>
+                <span style="font-size: 11px; color: var(--ink-faint);">KicksLabs Seçkisi</span>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      grid.querySelectorAll("[data-detail]").forEach((el) => {
+        el.addEventListener("click", () => openDetailModal(el.dataset.detail));
+      });
+    }
+
+    function renderFaqChannels() {
+      const links = buildContactLinks();
+      const box = document.getElementById("faqChannelLinks");
+      const buttons = [];
+
+      if (links.waUrl) {
+        buttons.push(
+          `<a class="btn btn-primary" href="${escapeHtml(links.waUrl)}" target="_blank" rel="noopener">WhatsApp'tan Mesaj At</a>`
+        );
+      }
+      if (links.igUrl) {
+        buttons.push(
+          `<a class="btn btn-outline" href="${escapeHtml(links.igUrl)}" target="_blank" rel="noopener">Instagram Profili</a>`
+        );
+      }
+      if (links.dolapUrl) {
+        buttons.push(
+          `<a class="btn btn-outline" href="${escapeHtml(links.dolapUrl)}" target="_blank" rel="noopener">İlan Sayfasına Git</a>`
+        );
+      }
+
+      box.innerHTML = buttons.join("");
+    }
+
+    function openDetailModal(productId) {
+      const item = state.products.find((p) => p.id === productId);
+      if (!item) return;
+
+      const links = buildContactLinks(item.title);
+      document.getElementById("detailTitle").textContent = item.title;
+      document.getElementById("detailBody").innerHTML = `
+        <div class="detail-grid">
+          <div class="detail-img">
+            <img src="${escapeHtml(item.image || PRESET_IMAGES[0].url)}" alt="${escapeHtml(item.title)}" />
+          </div>
+          <div>
+            <p class="eyebrow" style="margin-bottom: 4px;">${escapeHtml(item.category)} • ${escapeHtml(item.condition || "")}</p>
+            <div class="detail-price">${formatTL(item.price)}</div>
+            <p style="font-size: 13px; margin-bottom: 12px;">
+              <strong>Beden / Numara:</strong> ${escapeHtml(item.size)}
+            </p>
+            <p class="detail-desc">${escapeHtml(item.description || "Detay bilgi için satıcıyla iletişime geçebilirsin.")}</p>
+            <div class="action-stack">
+              ${
+                links.waUrl
+                  ? `<a class="btn btn-primary" href="${escapeHtml(links.waUrl)}" target="_blank" rel="noopener">WhatsApp ile Sor / İletişime Geç</a>`
+                  : ""
+              }
+              ${
+                links.igUrl
+                  ? `<a class="btn btn-outline" href="${escapeHtml(links.igUrl)}" target="_blank" rel="noopener">Instagram'da Gör</a>`
+                  : ""
+              }
+              ${
+                links.dolapUrl
+                  ? `<a class="btn btn-outline" href="${escapeHtml(links.dolapUrl)}" target="_blank" rel="noopener">Dolap / Sahibinden İlanı</a>`
+                  : ""
+              }
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("detailModal").classList.add("is-open");
+    }
+
+    function renderAdminPanel() {
+      document.getElementById("sWhatsapp").value = state.settings.whatsapp || "";
+      document.getElementById("sInstagram").value = state.settings.instagram || "";
+      document.getElementById("sDolap").value = state.settings.dolap || "";
+
+      const presetContainer = document.getElementById("presetThumbs");
+      presetContainer.innerHTML = PRESET_IMAGES.map(
+        (preset) => `
+          <button
+            type="button"
+            class="preset-thumb ${state.selectedPreset === preset.url && !state.uploadedDataUrl ? "is-selected" : ""}"
+            title="${escapeHtml(preset.label)}"
+            data-preset="${escapeHtml(preset.url)}"
+          >
+            <img src="${escapeHtml(preset.url)}" alt="${escapeHtml(preset.label)}" />
+          </button>
+        `
+      ).join("");
+
+      presetContainer.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.uploadedDataUrl = "";
+          state.selectedPreset = btn.dataset.preset;
+          document.getElementById("pImageUrl").value = btn.dataset.preset;
+          renderAdminPanel();
+        });
+      });
+
+      const invList = document.getElementById("inventoryList");
+      if (!state.products.length) {
+        invList.innerHTML = `<p style="font-size: 12px; color: var(--ink-muted);">Henüz kayıtlı ürün yok.</p>`;
+        return;
+      }
+
+      invList.innerHTML = state.products
+        .map(
+          (item) => `
+          <div class="inv-item">
+            <div class="inv-left">
+              <img src="${escapeHtml(item.image || PRESET_IMAGES[0].url)}" alt="${escapeHtml(item.title)}" />
+              <div style="min-width: 0;">
+                <div class="inv-name">${escapeHtml(item.title)}</div>
+                <div class="inv-sub">${escapeHtml(item.size)} • ${formatTL(item.price)}</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-delete="${escapeHtml(item.id)}">Sil</button>
+          </div>
+        `
+        )
+        .join("");
+
+      invList.querySelectorAll("[data-delete]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.products = state.products.filter((p) => p.id !== btn.dataset.delete);
+          saveProducts();
+          renderVitrin();
+          renderAdminPanel();
+          showToast("Ürün vitrinden kaldırıldı.");
+        });
+      });
+    }
+
+    function bindEvents() {
+      document.querySelectorAll(".nav-tab").forEach((tab) => {
+        tab.addEventListener("click", () => setView(tab.dataset.view));
+      });
+
+      document.getElementById("openFaqShortcut").addEventListener("click", () => setView("faq"));
+      document.getElementById("backToVitrinBtn").addEventListener("click", () => setView("vitrin"));
+      document.getElementById("brandLogoLink").addEventListener("click", (e) => {
+        e.preventDefault();
+        setView("vitrin");
+      });
+
+      document.querySelectorAll("#categoryPills .pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll("#categoryPills .pill").forEach((p) => p.classList.remove("is-active"));
+          pill.classList.add("is-active");
+          state.filter = pill.dataset.filter;
+          renderVitrin();
+        });
+      });
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderVitrin();
+      });
+
+      document.getElementById("sortSelect").addEventListener("change", (e) => {
+        state.sort = e.target.value;
+        renderVitrin();
+      });
+
+      document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+        state.filter = "all";
+        state.search = "";
+        state.sort = "featured";
+        document.getElementById("searchInput").value = "";
+        document.getElementById("sortSelect").value = "featured";
+        document.querySelectorAll("#categoryPills .pill").forEach((p) => {
+          p.classList.toggle("is-active", p.dataset.filter === "all");
+        });
+        renderVitrin();
+      });
+
+      document.querySelectorAll(".faq-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const item = trigger.closest(".faq-item");
+          const isOpen = item.classList.toggle("is-open");
+          trigger.setAttribute("aria-expanded", String(isOpen));
+          trigger.querySelector(".faq-sign").textContent = isOpen ? "−" : "+";
+        });
+      });
+
+      const detailModal = document.getElementById("detailModal");
+      document.getElementById("closeDetailModal").addEventListener("click", () => {
+        detailModal.classList.remove("is-open");
+      });
+      detailModal.addEventListener("click", (e) => {
+        if (e.target === detailModal) detailModal.classList.remove("is-open");
+      });
+
+      const adminModal = document.getElementById("adminModal");
+      document.getElementById("openAdminBtn").addEventListener("click", () => {
+        renderAdminPanel();
+        adminModal.classList.add("is-open");
+      });
+      document.getElementById("closeAdminModal").addEventListener("click", () => {
+        adminModal.classList.remove("is-open");
+      });
+      adminModal.addEventListener("click", (e) => {
+        if (e.target === adminModal) adminModal.classList.remove("is-open");
+      });
+
+      document.getElementById("pImageFile").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.uploadedDataUrl = String(reader.result || "");
+          renderAdminPanel();
+          showToast("Görsel dosyası seçildi.");
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("addProductForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = document.getElementById("pTitle").value.trim();
+        const category = document.getElementById("pCategory").value;
+        const price = Number(document.getElementById("pPrice").value) || 0;
+        const size = document.getElementById("pSize").value.trim();
+        const condition = document.getElementById("pCondition").value.trim();
+        const typedUrl = document.getElementById("pImageUrl").value.trim();
+        const description = document.getElementById("pDesc").value.trim();
+
+        if (!title || !size) return;
+
+        const chosenImage = state.uploadedDataUrl || typedUrl || state.selectedPreset || PRESET_IMAGES[0].url;
+
+        const newItem = {
+          id: "kl-" + Date.now(),
+          title,
+          category,
+          price,
+          size,
+          condition: condition || "Vitrin",
+          image: chosenImage,
+          description
+        };
+
+        state.products.unshift(newItem);
+        saveProducts();
+        renderVitrin();
+        renderAdminPanel();
+
+        e.target.reset();
+        state.uploadedDataUrl = "";
+        showToast("Yeni ürün vitrine eklendi.");
+      });
+
+      document.getElementById("settingsForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.settings = {
+          whatsapp: document.getElementById("sWhatsapp").value.trim(),
+          instagram: document.getElementById("sInstagram").value.trim(),
+          dolap: document.getElementById("sDolap").value.trim()
+        };
+        saveSettings();
+        renderFaqChannels();
+        showToast("İletişim ayarları kaydedildi.");
+      });
+
+      document.getElementById("restoreDemoBtn").addEventListener("click", () => {
+        state.products = [...DEFAULT_PRODUCTS];
+        saveProducts();
+        renderVitrin();
+        renderAdminPanel();
+        showToast("Varsayılan vitrin ürünleri geri yüklendi.");
+      });
+    }
+
+    loadState();
+    bindEvents();
+    renderVitrin();
+    renderFaqChannels();
+  </script>
+</body>
+</html>
