@@ -738,7 +738,7 @@
       whatsapp: '',
       instagram: '',
       marketplace: '',
-      pin: 'GS4sc+!f'
+      pin: '2026'
     };
 
     function loadProducts() {
@@ -910,7 +910,7 @@
     function verifyPin(e) {
       e.preventDefault();
       const val = document.getElementById('pin-input').value.trim();
-      if (val === (settings.pin || '2026')) {
+      if (val === (settings.pin || 'G24sC414:41,1Af')) {
         isUnlocked = true;
         closeModal('pin-modal');
         openSellerPanel();
