@@ -675,7 +675,7 @@
               </div>
               <div class="field">
                 <label>Panel PIN Kodu</label>
-                <input type="text" id="s-pin" placeholder="G24sC414:41,1Af" required />
+                <input type="text" id="s-pin" placeholder="2026" required />
               </div>
               <button type="submit" class="btn btn-outline" style="width:100%; margin-bottom:22px;">AYARLARI KAYDET</button>
             </form>
@@ -738,7 +738,7 @@
       whatsapp: '',
       instagram: '',
       marketplace: '',
-      pin: 'G24sC414:41,1Af'
+      pin: '2026'
     };
 
     function loadProducts() {
@@ -910,7 +910,7 @@
     function verifyPin(e) {
       e.preventDefault();
       const val = document.getElementById('pin-input').value.trim();
-      if (val === (settings.pin || 'G24sC414:41,1Af')) {
+      if (val === (settings.pin || '2026')) {
         isUnlocked = true;
         closeModal('pin-modal');
         openSellerPanel();
@@ -923,7 +923,7 @@
       document.getElementById('s-wa').value = settings.whatsapp || '';
       document.getElementById('s-ig').value = settings.instagram || '';
       document.getElementById('s-market').value = settings.marketplace || '';
-      document.getElementById('s-pin').value = settings.pin || 'G24sC414:41,1Af';
+      document.getElementById('s-pin').value = settings.pin || '2026';
       renderInventory();
       document.getElementById('seller-modal').classList.add('open');
     }
@@ -934,7 +934,7 @@
         whatsapp: document.getElementById('s-wa').value.trim(),
         instagram: document.getElementById('s-ig').value.trim(),
         marketplace: document.getElementById('s-market').value.trim(),
-        pin: document.getElementById('s-pin').value.trim() || 'G24sC414:41,1Af'
+        pin: document.getElementById('s-pin').value.trim() || '2026'
       };
       saveSettingsStorage(settings);
       renderTrustChannels();
